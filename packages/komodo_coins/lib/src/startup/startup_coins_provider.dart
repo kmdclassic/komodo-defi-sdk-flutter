@@ -32,7 +32,7 @@ class StartupCoinsProvider {
     String? appName,
     CustomTokenStore? customTokenStorage,
   }) async {
-    final resolvedAppName = appName ?? 'komodo_coins';
+    final resolvedAppName = appName ?? 'komodo_classic_coins';
 
     // Ensure Hive is initialized so storage reads can succeed.
     try {

@@ -183,7 +183,7 @@ class KomodoAssetsUpdateManager implements AssetsUpdateManager {
   /// Initialize Hive storage for coin updates
   Future<void> _initializeHiveStorage() async {
     try {
-      final resolvedAppName = appName ?? 'komodo_coins';
+      final resolvedAppName = appName ?? 'komodo_classic_coins';
       String storagePath;
       if (kIsWeb) {
         // Web: appName is used as the storage path
