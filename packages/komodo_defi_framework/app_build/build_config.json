@@ -1,26 +1,25 @@
 {
     "api": {
-        "api_commit_hash": "475cdb49bc343a8fefdc2caaa1635d5ec426990b",
+        "api_commit_hash": "79475a8fe8f45347583fc0583f8227a390512604",
         "branch": "v2.6.0-beta",
         "fetch_at_build_enabled": true,
         "concurrent_downloads_enabled": true,
         "source_urls": [
-            "https://api.github.com/repos/GLEECBTC/komodo-defi-framework",
-            "https://nebula.decker.im/kdf/",
-            "https://sdk.devbuilds.komodo.earth/"
+            "https://api.github.com/repos/kmdclassic/komodo-defi-framework",
+            "https://api.github.com/repos/OswaldKardingson/komodo-defi-framework"
         ],
         "platforms": {
             "web": {
                 "matching_pattern": "^(?:kdf_[a-f0-9]{7,40}-wasm|mm2_[a-f0-9]{7,40}-wasm|mm2-[a-f0-9]{7,40}-wasm)\\.zip$",
                 "valid_zip_sha256_checksums": [
-                    "8f16eaf4cc401bad35f8a5c47c512b232d20f2501b38ec6c2b4bcd015c76c32f"
+                    "47d331bb96a010948194276f04262cd3196b5460819ff6141658e5e709e08da3"
                 ],
                 "path": "web/kdf/bin"
             },
             "ios": {
                 "matching_pattern": "^(?:kdf_[a-f0-9]{7,40}-ios-aarch64|mm2_[a-f0-9]{7,40}-ios-aarch64|mm2-[a-f0-9]{7,40}-ios-aarch64-CI)\\.zip$",
                 "valid_zip_sha256_checksums": [
-                    "aa791e8f269dc56c0fc80c5ca224839074ea2ae554993ee237b98599fe0e659f"
+                    "9c66d0d8e4d292b9a7096a002780b53beb3e9c8987199822e7f5e4239ecb09c0"
                 ],
                 "path": "ios"
             },
@@ -31,37 +30,44 @@
                     "mac-arm64"
                 ],
                 "valid_zip_sha256_checksums": [
-                    "90e7ad6c9cc084cb7a9ae2da0b3f375081a03f3ae265b316a342b63525cb6a8d"
+                    "887469840574002f621b999dbb25713f7d014615f4a96fc43ade5e6f6accda8a"
                 ],
                 "path": "macos/bin"
             },
             "windows": {
                 "matching_pattern": "^(?:kdf_[a-f0-9]{7,40}-win-x86-64|mm2_[a-f0-9]{7,40}-win-x86-64|mm2-[a-f0-9]{7,40}-Win64)\\.zip$",
                 "valid_zip_sha256_checksums": [
-                    "1b845b4b36aa27a122edfd291dfe01cc8581083da4bd99941c8a66b1de069c27"
+                    "823480c5a5eea5730df0062d7a0ebe5c93a44ef45fb24ea41ab61c9ddf8de6e6"
                 ],
                 "path": "windows/bin"
             },
             "android-armv7": {
                 "matching_pattern": "^(?:kdf_[a-f0-9]{7,40}-android-armv7|mm2_[a-f0-9]{7,40}-android-armv7|mm2-[a-f0-9]{7,40}-android-armv7-CI)\\.zip$",
                 "valid_zip_sha256_checksums": [
-                    "b21e17f04df13d9b600405f880663f0fdf99c85b2b1e53db4bd85bc933345831"
+                    "d47198205650dffaa101ec3f844c026b32f3565c7803b0eb22aaf77920c20e21"
                 ],
                 "path": "android/app/src/main/cpp/libs/armeabi-v7a"
             },
             "android-aarch64": {
                 "matching_pattern": "^(?:kdf_[a-f0-9]{7,40}-android-aarch64|mm2_[a-f0-9]{7,40}-android-aarch64|mm2-[a-f0-9]{7,40}-android-aarch64-CI)\\.zip$",
                 "valid_zip_sha256_checksums": [
-                    "56b79ab33f4b86236c120ce982b04ccc23d8cdd43b34f66398ea1f8b011becd3"
+                    "f6eddb32fe2677f683d6e735a36b3f6c1196d838176869c32e81a78b25422bc8"
                 ],
                 "path": "android/app/src/main/cpp/libs/arm64-v8a"
             },
             "linux": {
                 "matching_pattern": "^(?:kdf_[a-f0-9]{7,40}-linux-x86-64|mm2_[a-f0-9]{7,40}-linux-x86-64|mm2-[a-f0-9]{7,40}-Linux-Release)\\.zip$",
                 "valid_zip_sha256_checksums": [
-                    "4bfabfcfe44b33b32799a90dcd8d373ba5847d8b56e820a1ce5d702dfb76e2cc"
+                    "7a29833ca5e7ca65609afd271c5f20d82430a0e88a475754962018401351301c"
                 ],
                 "path": "linux/bin"
+            },
+            "linux-arm64": {
+                "matching_pattern": "^(?:kdf_[a-f0-9]{7,40}-linux-arm64)\\.zip$",
+                "valid_zip_sha256_checksums": [
+                    "338db2f2588a6ad3943692d90b1314f485f2488ee884bacff8235c7ab42fb3db"
+                ],
+                "path": "linux/arm64/bin"
             }
         }
     },
@@ -69,8 +75,8 @@
         "fetch_at_build_enabled": true,
         "update_commit_on_build": true,
         "bundled_coins_repo_commit": "b8f85666325ca1cc6306ca113e7129d73e77e0f0",
-        "coins_repo_api_url": "https://api.github.com/repos/GLEECBTC/coins",
-        "coins_repo_content_url": "https://raw.githubusercontent.com/GLEECBTC/coins",
+        "coins_repo_api_url": "https://api.github.com/repos/kmdclassic/coins",
+        "coins_repo_content_url": "https://raw.githubusercontent.com/kmdclassic/coins",
         "coins_repo_branch": "master",
         "runtime_updates_enabled": true,
         "mapped_files": {
@@ -83,8 +89,8 @@
         },
         "concurrent_downloads_enabled": false,
         "cdn_branch_mirrors": {
-            "master": "https://gleecbtc.github.io/coins",
-            "main": "https://gleecbtc.github.io/coins"
+            "master": "https://kmdclassic.github.io/coins",
+            "main": "https://kmdclassic.github.io/coins"
         }
     }
 }

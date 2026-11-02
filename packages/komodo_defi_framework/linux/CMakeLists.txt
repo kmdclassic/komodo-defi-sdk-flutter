@@ -28,14 +28,27 @@ target_include_directories(${PLUGIN_NAME} INTERFACE
 target_link_libraries(${PLUGIN_NAME} PRIVATE flutter)
 target_link_libraries(${PLUGIN_NAME} PRIVATE PkgConfig::GTK)
 
-# Copy kdf binary to $HOME/.local/bin/kdf to make it accessible
+# Select a KDF executable built for this host. Flutter packages it alongside
+# the plugin, so a missing or wrong-architecture executable must fail the build.
 set(FINAL_INSTALL_DIR "$ENV{HOME}/.local/bin")
-set(KDF_PATH "${CMAKE_CURRENT_SOURCE_DIR}/bin/kdf")
+string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" KDF_PROCESSOR)
+if(KDF_PROCESSOR MATCHES "^(aarch64|arm64)$")
+  set(KDF_PATH "${CMAKE_CURRENT_SOURCE_DIR}/arm64/bin/kdf")
+elseif(KDF_PROCESSOR MATCHES "^(x86_64|amd64)$")
+  set(KDF_PATH "${CMAKE_CURRENT_SOURCE_DIR}/bin/kdf")
+else()
+  message(FATAL_ERROR "Unsupported Linux architecture for KDF: ${CMAKE_SYSTEM_PROCESSOR}")
+endif()
+
+if(NOT EXISTS "${KDF_PATH}")
+  message(FATAL_ERROR "KDF executable not found for ${CMAKE_SYSTEM_PROCESSOR}: ${KDF_PATH}")
+endif()
 
 add_custom_command(
     TARGET ${PLUGIN_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${FINAL_INSTALL_DIR}"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        ${KDF_PATH} 
+        "${KDF_PATH}"
         "${FINAL_INSTALL_DIR}/kdf"
 )
 
@@ -45,16 +58,9 @@ set(mm2_bundled_libraries
     PARENT_SCOPE
 )
 
-set(KDF_PATH "${CMAKE_CURRENT_SOURCE_DIR}/bin/kdf")
-
 # List of absolute paths to libraries that should be bundled with the plugin.
 # This list could contain prebuilt libraries, or libraries created by an
 # external build triggered from this build file.
-set(komodo_defi_framework_bundled_libraries
-
-  # Defined in ../src/CMakeLists.txt.
-  # This can be changed to accommodate different builds.
-  $<TARGET_FILE:komodo_defi_framework>
-  ${KDF_PATH}
-  PARENT_SCOPE
-)
+set(KDF_BUNDLED_LIBRARIES $<TARGET_FILE:komodo_defi_framework>)
+list(APPEND KDF_BUNDLED_LIBRARIES "${KDF_PATH}")
+set(komodo_defi_framework_bundled_libraries ${KDF_BUNDLED_LIBRARIES} PARENT_SCOPE)
